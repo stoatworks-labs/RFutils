@@ -1,6 +1,6 @@
 [package]
 name = "av-launcher"
-version = "0.5.2"
+version = "0.6.0"
 description = "Companion-style tray launcher for local web-server apps"
 authors = ["Allan Sargeant"]
 edition = "2021"
