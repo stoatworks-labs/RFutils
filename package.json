@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "typescript": "^5.6.3",
