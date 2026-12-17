@@ -25,7 +25,7 @@ tracing = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Network interface enumeration for the GUI Interface picker.
-if-addrs = "0.15"
+if-addrs = "0.16"
 # Parse our own launcher.toml (serde).
 toml = "1.1"
 # Comment-preserving TOML editing so we can patch an app's config file
