@@ -75,7 +75,11 @@ fetch_node() {   # fetch_node <node-platform> <dest>
   case "$plat" in
     win-*)
       curl -sL "https://nodejs.org/dist/$NODE_VERSION/$tarball.zip" -o "$TAURI/node.zip"
-      ( cd "$TAURI" && unzip -qo node.zip )
+      # The Windows runner image has no unzip as of December 2026.
+      ( cd "$TAURI"
+        if command -v unzip >/dev/null 2>&1; then unzip -q -o node.zip
+        elif command -v 7z >/dev/null 2>&1; then 7z x -y node.zip >/dev/null
+        else tar -xf node.zip; fi )
       cp "$TAURI/$tarball/node.exe" "$dest"
       rm -rf "$TAURI/$tarball" "$TAURI/node.zip"
       ;;
