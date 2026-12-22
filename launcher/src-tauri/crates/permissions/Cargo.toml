@@ -1,0 +1,11 @@
+[package]
+name = "permissions"
+description = "Checks the macOS permissions an app needs when it starts, and asks for the missing ones"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+links = "stoatworks_permissions"
+
+# Literal versions, like `diag`: this crate is copied into other repos as it is.
+[build-dependencies]
+cc = "1"

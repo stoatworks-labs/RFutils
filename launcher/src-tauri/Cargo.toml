@@ -12,11 +12,20 @@ edition = "2021"
 name = "av_launcher_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# Off here, and in every launcher that does not ask for it: 29 apps carry this
+# shell and one of them tells a web page about fonts. A launcher that has a
+# `[font_helper]` block turns it on — stoatworks-unraid's gen-launcher.mjs
+# rewrites the next line to `default = ["font-helper"]` for that app.
+default = []
+font-helper = ["dep:font-kit", "dep:core-text"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
 diag = { path = "crates/diag" }
+permissions = { path = "crates/permissions" }
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-opener = "2"
 # The failure a start or a dying server produces is logged as well as shown,
@@ -35,6 +44,16 @@ toml_edit = "0.25"
 # and small: an async stack would be more surface than serving a few hundred
 # kilobytes of built site on a LAN needs. Same crate Burrow serves its demos with.
 tiny_http = "0.12"
+
+# `[font_helper]` only (see the `font-helper` feature): font enumeration
+# through the OS's own registry — CoreText, DirectWrite, fontconfig.
+font-kit = { version = "0.14", optional = true }
+
+# font-kit's CoreText source hands back `Handle::Memory` for every macOS face —
+# it never says where the file is, which is what tells a Creative Cloud-synced
+# face from an OS one. CoreText is asked directly. Version tracks font-kit's own.
+[target.'cfg(target_os = "macos")'.dependencies]
+core-text = { version = "22.0", optional = true }
 
 # kill(2) for SIGTERM on Stop/Quit — std's Child::kill() is SIGKILL, which
 # gives a server no chance to shut down or stop its own children.

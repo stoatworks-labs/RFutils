@@ -21,6 +21,11 @@ mode = "env"
 RFUTILS_SERVER_PORT = "{port}"
 RFUTILS_HOST = "{host}"
 
+# Checked at launch; macOS asks the first time.
+[[permission]]
+kind = "local-network"
+why = "Without it, RFutils cannot reach receivers and Workbench on your network."
+
 # Palette mirrored from RFutils' web UI (dark + royal-blue accent).
 [app.theme]
 bg = "#12141a"

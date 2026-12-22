@@ -3,6 +3,10 @@
 //! and live in the system tray.
 
 mod config;
+#[cfg(feature = "font-helper")]
+mod font_helper;
+#[cfg(feature = "font-helper")]
+mod fonts;
 mod serve;
 
 use std::collections::VecDeque;
@@ -1016,9 +1020,31 @@ pub fn run() {
             pin_config_path(&app.handle().clone());
 
             // Name the tray after the app being launched, when we can read it.
-            let app_name = config::load()
-                .map(|c| c.app.name)
+            let cfg = config::load();
+            let app_name = cfg
+                .as_ref()
+                .map(|c| c.app.name.clone())
                 .unwrap_or_else(|_| "Launcher".into());
+
+            // Before the server is started, so a refused permission is not
+            // first met as a device that never answers.
+            if let Ok(c) = &cfg {
+                let wanted: Vec<_> = c.permission.iter().cloned().map(Into::into).collect();
+                permissions::check_at_launch(&wanted);
+            }
+
+            // `[font_helper]` listens for as long as the app runs, not only
+            // while the site is being served — see font_helper.rs.
+            if let Some(spec) = cfg.ok().and_then(|c| c.font_helper) {
+                #[cfg(feature = "font-helper")]
+                font_helper::start(spec);
+                #[cfg(not(feature = "font-helper"))]
+                tracing::warn!(
+                    "launcher.toml has [font_helper] (port {}) but this build lacks the \
+                     font-helper feature; nothing is listening",
+                    spec.port
+                );
+            }
 
             // Tray menu: Show / Quit.
             let show = MenuItem::with_id(app, "show", "Show", true, None::<&str>)?;

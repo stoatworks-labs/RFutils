@@ -256,7 +256,7 @@ same screen also exports files for offline programming, which is the safe route.
 
 | Symptom | Cause |
 |---|---|
-| **Nothing is discovered in Monitor** | Same subnet, firewall, or client isolation on wireless. Run `npm run dev:demo` — if simulated devices appear, the app is fine and the problem is the network. |
+| **Nothing is discovered in Monitor** | Same subnet, firewall, or client isolation on wireless. On macOS, check the app is on in System Settings > Privacy & Security > Local Network. It asks the first time it opens, and says so at every start if it's off. Run `npm run dev:demo` — if simulated devices appear, the app is fine and the problem is the network. |
 | **Monitor and Deployment tabs are missing** | You are on the hosted build. Those two need the local app. |
 | **A CSV imports with the wrong values in the wrong fields** | The column mapping guessed wrong. Re-import and set it by hand. |
 | **An export doesn't look right in WWB/WSM** | Expected occasionally — these formats are reverse-engineered. Please report it with a sample file. |
